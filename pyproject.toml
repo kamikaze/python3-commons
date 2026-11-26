@@ -63,7 +63,7 @@ database = [
     "SQLAlchemy[asyncio]>=2.1.9,<3",
 ]
 object-storage = [
-    "object-storage-client>=0.4.13,<0.5",
+    "object-storage-client>=0.4.15,<0.5",
 ]
 soap-client = [
     "aiohttp[speedups]>=3.14.5,<4",
