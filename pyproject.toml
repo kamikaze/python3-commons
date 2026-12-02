@@ -27,8 +27,8 @@ keywords = ["asyncio", "commons", "utilities", "aiohttp", "pydantic", "sqlalchem
 requires-python = ">=3.14.10,<3.16.0"
 dependencies = [
     "msgpack>=1.2.3,<2",
-    "msgspec>=0.22.0,<1",
-    "pydantic>=2.14.3,<3",
+    "msgspec>=0.23.0,<1",
+    "pydantic>=2.14.4,<3",
     "pydantic-settings>=2.16.3,<3"
 ]
 
@@ -63,7 +63,7 @@ database = [
     "SQLAlchemy[asyncio]>=2.1.9,<3",
 ]
 object-storage = [
-    "object-storage-client>=0.4.15,<0.5",
+    "object-storage-client>=0.4.17,<0.5",
 ]
 soap-client = [
     "aiohttp[speedups]>=3.14.5,<4",
@@ -77,7 +77,6 @@ soap-client = [
 [dependency-groups]
 dev = [
     "pre-commit",
-    "pyright",
     "ruff",
     "ty",
     "types-lxml>=2026.2.16",
