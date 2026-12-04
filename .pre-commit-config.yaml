@@ -17,3 +17,14 @@ repos:
       - id: ruff-format
         files: ^(src|tests)/.*
         types_or: [ python, pyi ]
+
+  # The type checkers need the project environment: run `uv sync --all-extras` first.
+  - repo: local
+    hooks:
+      - id: ty
+        name: ty check
+        entry: uv run --no-sync ty check --error-on-warning src tests
+        language: system
+        types_or: [ python, pyi ]
+        files: ^(src|tests)/.*
+        pass_filenames: false
