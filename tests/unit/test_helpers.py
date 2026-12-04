@@ -47,7 +47,7 @@ def test_round_decimal():
     assert round_decimal(Decimal('1.235')) == Decimal('1.24')
 
     with pytest.warns(DeprecationWarning, match='1.0'):
-        assert round_decimal(1.234) == 1.234  # ty: ignore[invalid-argument-type]  # pyright: ignore[reportArgumentType]  # Should return as is if not Decimal
+        assert round_decimal(1.234) == 1.234  # ty: ignore[invalid-argument-type]  # Should return as is if not Decimal
 
 
 def test_to_snake_case():
@@ -93,7 +93,7 @@ def test_request_to_curl_cookies() -> None:
 
 
 def test_request_to_curl_unsupported_data_type_emits_no_body() -> None:
-    tokens = _split(request_to_curl('https://x/a', method='post', data='text'))  # ty: ignore[invalid-argument-type]  # pyright: ignore[reportArgumentType]
+    tokens = _split(request_to_curl('https://x/a', method='post', data='text'))  # ty: ignore[invalid-argument-type]
 
     assert '--data-raw' not in tokens
     assert '--data-binary' not in tokens

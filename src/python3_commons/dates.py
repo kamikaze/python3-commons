@@ -45,6 +45,6 @@ def datetime_from_string(string: str, *, tz: tzinfo | None = None) -> datetime:
     return result
 
 
-def date_range(start_date, end_date):  # noqa: ANN001, ANN201  # pyright: ignore[reportMissingParameterType]  # untyped public API: date or datetime in, same out
+def date_range(start_date, end_date):  # noqa: ANN001, ANN201  # untyped public API: date or datetime in, same out
     for n in range(int((end_date - start_date).days + 1)):
         yield start_date + timedelta(days=n)

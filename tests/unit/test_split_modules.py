@@ -53,7 +53,7 @@ def test_round_decimal_warns_on_float_only() -> None:
     assert round_decimal(Decimal('1.005')) == Decimal('1.01')
 
     with pytest.warns(DeprecationWarning, match='1.0'):
-        assert round_decimal(1.005) == 1.005  # ty: ignore[invalid-argument-type]  # pyright: ignore[reportArgumentType]
+        assert round_decimal(1.005) == 1.005  # ty: ignore[invalid-argument-type]
 
 
 def test_date_from_string_tz_is_accepted_and_does_not_change_the_date() -> None:
@@ -96,7 +96,7 @@ def _tree(root: Path) -> None:
 
 
 def _names(root: Path, **kwargs: bool | None) -> set[str]:
-    return {p.relative_to(root).as_posix() for p in iter_files(root, **kwargs)}  # ty: ignore[invalid-argument-type]  # pyright: ignore[reportArgumentType]
+    return {p.relative_to(root).as_posix() for p in iter_files(root, **kwargs)}  # ty: ignore[invalid-argument-type]
 
 
 def test_iter_files_default_warns_when_a_hidden_file_is_yielded(tmp_path: Path) -> None:

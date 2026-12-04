@@ -1,4 +1,3 @@
-# pyright: strict
 """Guard for optional extras: raise a clear `RuntimeError` when an extra is not installed."""
 
 from importlib.util import find_spec

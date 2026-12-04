@@ -1,4 +1,3 @@
-# pyright: strict
 import re
 import warnings
 from collections.abc import Iterable

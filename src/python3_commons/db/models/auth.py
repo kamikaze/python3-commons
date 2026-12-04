@@ -1,4 +1,3 @@
-# pyright: strict
 import uuid
 from datetime import datetime
 

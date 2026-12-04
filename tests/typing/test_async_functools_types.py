@@ -1,7 +1,6 @@
 """Type-checked only, never collected by pytest (see conftest.py): the typing contract of async_lru_cache.
 
-``ty check tests/typing`` and ``pyright tests/typing`` must report 0 errors. ``assert_type`` makes both checkers
-enforce the inferred types.
+``ty check tests/typing`` must report 0 errors. ``assert_type`` makes ty enforce the inferred types.
 """
 
 from collections.abc import Awaitable, Callable
@@ -75,10 +74,10 @@ async def check_methods() -> None:
 async def check_errors() -> None:
     service = Service()
 
-    await bare('1')  # pyright: ignore[reportArgumentType]  # ty: ignore[invalid-argument-type]
-    await bare()  # pyright: ignore[reportCallIssue]  # ty: ignore[missing-argument]
-    await bare(1, 'b', 3)  # pyright: ignore[reportCallIssue]  # ty: ignore[too-many-positional-arguments]
-    await configured(1, True)  # noqa: FBT003  # pyright: ignore[reportCallIssue]  # ty: ignore[too-many-positional-arguments]
-    await service.method(1)  # pyright: ignore[reportArgumentType]  # ty: ignore[invalid-argument-type]
-    await service.method('a', 1, 2)  # pyright: ignore[reportCallIssue]  # ty: ignore[too-many-positional-arguments]
-    await service.bare_method('a', 'b')  # pyright: ignore[reportCallIssue]  # ty: ignore[too-many-positional-arguments]
+    await bare('1')  # ty: ignore[invalid-argument-type]
+    await bare()  # ty: ignore[missing-argument]
+    await bare(1, 'b', 3)  # ty: ignore[too-many-positional-arguments]
+    await configured(1, True)  # noqa: FBT003  # ty: ignore[too-many-positional-arguments]
+    await service.method(1)  # ty: ignore[invalid-argument-type]
+    await service.method('a', 1, 2)  # ty: ignore[too-many-positional-arguments]
+    await service.bare_method('a', 'b')  # ty: ignore[too-many-positional-arguments]

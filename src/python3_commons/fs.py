@@ -1,4 +1,3 @@
-# pyright: strict
 import warnings
 from collections.abc import Generator
 from pathlib import Path

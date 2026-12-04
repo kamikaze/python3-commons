@@ -1,4 +1,4 @@
-"""Type-level checks of python3_commons.cache; checked with ty and pyright, never collected by pytest."""
+"""Type-level checks of python3_commons.cache; checked with ty, never collected by pytest."""
 
 from collections.abc import Sequence
 from typing import Any, assert_type

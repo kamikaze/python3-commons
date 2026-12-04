@@ -1,4 +1,3 @@
-# pyright: strict
 import errno
 import importlib
 import logging
@@ -27,7 +26,7 @@ from multidict import CIMultiDict
 from yarl import URL
 
 from python3_commons._paths import audit_segment
-from python3_commons.conf import _get_s3_settings, get_api_client_settings  # pyright: ignore[reportPrivateUsage]
+from python3_commons.conf import _get_s3_settings, get_api_client_settings
 from python3_commons.serializers.json import CustomJSONEncoder
 from python3_commons.urls import request_to_curl
 
@@ -69,7 +68,7 @@ async def _write_audit(  # noqa: PLR0913, PLR0917  # private, call sites pinned 
 
     from python3_commons import audit  # noqa: PLC0415
 
-    await audit._best_effort_store(path, payload, timeout=audit_timeout)  # noqa: SLF001  # pyright: ignore[reportPrivateUsage]
+    await audit._best_effort_store(path, payload, timeout=audit_timeout)  # noqa: SLF001
 
 
 async def _store_response_for_audit(  # noqa: PLR0913, PLR0917  # private, call sites pinned by tests

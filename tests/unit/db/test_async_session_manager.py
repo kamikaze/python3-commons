@@ -263,7 +263,7 @@ def test_deprecated_attribute_names_warn_on_read_and_reject_assignment():
         assert manager.session_makers is manager._session_makers
 
     with pytest.raises(AttributeError):
-        manager.engines = {}  # ty: ignore[invalid-assignment]  # pyright: ignore[reportAttributeAccessIssue]
+        manager.engines = {}  # ty: ignore[invalid-assignment]
 
 
 def test_get_session_context_is_deprecated():

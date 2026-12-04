@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Any
 from urllib.parse import unquote
 
 from python3_commons import _paths
-from python3_commons.conf import _S3Settings, get_api_client_settings  # pyright: ignore[reportPrivateUsage]
+from python3_commons.conf import _S3Settings, get_api_client_settings
 
 if TYPE_CHECKING:
     # `X as X` marks an explicit re-export for type checkers; at runtime __getattr__ serves the names

@@ -114,7 +114,7 @@ class AsyncTransport(Transport):
     def _build_response(response: aiohttp.ClientResponse, body: bytes) -> Response:
         r = Response()
         r.status_code = response.status
-        r._content = body  # noqa: SLF001  # pyright: ignore[reportPrivateUsage]
+        r._content = body  # noqa: SLF001
         headers: CaseInsensitiveDict[str] = CaseInsensitiveDict()
 
         for key, value in response.headers.items():

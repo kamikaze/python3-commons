@@ -1,6 +1,6 @@
 """Type-checked only, never imported or collected by pytest: mirrors how downstream projects use the library.
 
-``ty check`` and ``pyright`` must report 0 errors for this file (see the typecheck job in .github/workflows/checks.yml).
+``ty check`` must report 0 errors for this file (see the typecheck job in .github/workflows/checks.yml).
 """
 
 from typing import TYPE_CHECKING

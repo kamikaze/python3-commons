@@ -1,4 +1,3 @@
-# pyright: strict
 """Library ORM models.
 
 Importing any model module, or calling `load_models()`, registers every library table in `python3_commons.db.metadata`

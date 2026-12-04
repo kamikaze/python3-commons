@@ -17,11 +17,3 @@ repos:
       - id: ruff-format
         files: ^(src|tests)/.*
         types_or: [ python, pyi ]
-
-#  - repo: local
-#    hooks:
-#      - id: pyright
-#        name: Run pyright via uvx
-#        entry: uvx pyright ./src ./tests
-#        language: system
-#        pass_filenames: false

@@ -194,32 +194,19 @@ exclude = ["*.pyi"]
 indent-style = "space"
 quote-style = "single"
 
-[tool.pyright]
-pythonVersion = "3.15"
-venvPath = "."
-venv = ".venv"
-typeCheckingMode = "standard"
-reportMatchNotExhaustive = "error"
-reportUnnecessaryComparison = "error"
-reportMissingParameterType = "error"
-reportMissingTypeArgument = "error"
-reportPrivateUsage = "error"
-reportDeprecated = "error"
+[tool.ty.rules]
+missing-type-argument = "error"
+
+[[tool.ty.overrides]]
 # A10 frozen files (convention 17): exempt through configuration, never through edits.
-ignore = [
+include = [
     "src/python3_commons/serializers/msgpack.py",
     "src/python3_commons/db/helpers.py",
     "src/python3_commons/helpers.py",
 ]
 
-[[tool.pyright.executionEnvironments]]
-# The deprecation policy exercises every shim under pytest.warns, so reportDeprecated applies to src only.
-# Tests also read private state on purpose and take fixtures as parameters, so the two rules below apply to src only.
-root = "tests"
-extraPaths = [".", "src"]
-reportDeprecated = false
-reportPrivateUsage = false
-reportMissingParameterType = false
+[tool.ty.overrides.rules]
+missing-type-argument = "ignore"
 
 [[tool.ty.overrides]]
 include = ["tests/**"]

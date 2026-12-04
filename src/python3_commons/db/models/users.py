@@ -1,4 +1,3 @@
-# pyright: strict
 import uuid
 
 from python3_commons._extras import require

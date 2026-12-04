@@ -603,7 +603,7 @@ def _fail_open[S: ValkeyCache, **P, R](
                 if not self.fail_open or isinstance(exc, ValkeyAuthenticationError):
                     raise
 
-                self._log_failure(getattr(func, '__name__', 'operation'), exc)  # pyright: ignore[reportPrivateUsage]
+                self._log_failure(getattr(func, '__name__', 'operation'), exc)
 
                 return default
 

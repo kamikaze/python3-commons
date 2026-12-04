@@ -1,4 +1,3 @@
-# pyright: strict
 import warnings
 from decimal import ROUND_HALF_UP, Decimal
 

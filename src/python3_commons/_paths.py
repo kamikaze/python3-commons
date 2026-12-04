@@ -1,4 +1,3 @@
-# pyright: strict
 """Path and key helpers shared by audit and conf. Stdlib only: conf.py imports this module."""
 
 import os

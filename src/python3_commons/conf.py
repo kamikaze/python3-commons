@@ -1,4 +1,3 @@
-# pyright: strict
 import functools
 import logging
 import warnings

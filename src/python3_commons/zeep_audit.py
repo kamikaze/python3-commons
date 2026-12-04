@@ -22,7 +22,7 @@ __all__ = ['ZeepAuditPlugin', 'get_history_plugin']
 
 logger = logging.getLogger(__name__)
 
-_Element = etree._Element  # noqa: SLF001  # pyright: ignore[reportPrivateUsage]
+_Element = etree._Element  # noqa: SLF001
 
 
 class ZeepAuditPlugin(Plugin):
@@ -57,7 +57,7 @@ class ZeepAuditPlugin(Plugin):
 
         if len(self._tasks) >= self.max_pending:
             # Same rate-limited WARNING as every other dropped audit record
-            audit._warn_rate_limited(  # noqa: SLF001  # pyright: ignore[reportPrivateUsage]
+            audit._warn_rate_limited(  # noqa: SLF001
                 path, OverflowError(f'zeep audit backlog full ({len(self._tasks)} pending)')
             )
 
@@ -79,7 +79,7 @@ class ZeepAuditPlugin(Plugin):
     @staticmethod
     async def _store(path: str, xml: bytes) -> None:
         try:
-            await audit._best_effort_store(path, xml)  # noqa: SLF001  # pyright: ignore[reportPrivateUsage]
+            await audit._best_effort_store(path, xml)  # noqa: SLF001
         except asyncio.CancelledError:
             logger.warning('zeep audit write cancelled, record dropped: %s', path)
 
@@ -89,7 +89,7 @@ class ZeepAuditPlugin(Plugin):
     async def _store_bounded(path: str, xml: bytes) -> None:
         try:
             async with asyncio.timeout(get_api_client_settings().audit_timeout):
-                await audit._best_effort_store(path, xml)  # noqa: SLF001  # pyright: ignore[reportPrivateUsage]
+                await audit._best_effort_store(path, xml)  # noqa: SLF001
         except TimeoutError:
             logger.warning('zeep audit write timed out, record dropped: %s', path)
 

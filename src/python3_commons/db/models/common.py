@@ -30,7 +30,7 @@ class UTCNow(expression.FunctionElement[datetime]):
     inherit_cache = True
 
 
-@compiles(UTCNow)  # ty: ignore[deprecated]  # pyright: ignore[reportDeprecated]
+@compiles(UTCNow)  # ty: ignore[deprecated]
 def utcnow(element: expression.ClauseElement, compiler: SQLCompiler, **kw: Any) -> str:  # noqa: ARG001  # compiles hook
     return 'CURRENT_TIMESTAMP'
 

@@ -127,7 +127,7 @@ def test_logging_level_normalised(monkeypatch):
 
 def test_logging_level_non_string_is_left_to_field_validation():
     with pytest.raises(ValidationError):
-        CommonSettings(logging_level=10)  # pyright: ignore[reportArgumentType]
+        CommonSettings(logging_level=10)
 
 
 def test_db_dsn_built_from_parts_and_password_field_masked():
@@ -146,7 +146,7 @@ def test_db_dsn_not_built_when_parts_are_missing():
 
 
 def test_explicit_dsn_is_kept():
-    settings = DBSettings(dsn='postgresql+asyncpg://a:b@c/d', user='u', password=SecretStr('p'), name='n')  # pyright: ignore[reportArgumentType]
+    settings = DBSettings(dsn='postgresql+asyncpg://a:b@c/d', user='u', password=SecretStr('p'), name='n')
 
     assert str(settings.dsn) == 'postgresql+asyncpg://a:b@c/d'
 

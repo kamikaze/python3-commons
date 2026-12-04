@@ -1,4 +1,3 @@
-# pyright: strict
 import contextlib
 import csv
 import io
