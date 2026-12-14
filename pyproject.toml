@@ -29,7 +29,7 @@ dependencies = [
     "msgpack>=1.2.3,<2",
     "msgspec>=0.23.0,<1",
     "pydantic>=2.14.4,<3",
-    "pydantic-settings>=2.16.3,<3"
+    "pydantic-settings>=2.16.4,<3"
 ]
 
 [project.optional-dependencies]
@@ -38,17 +38,17 @@ all = [
 ]
 api-client = [
     "aiohttp[speedups]>=3.14.5,<4",
-    "certifi>=2026.10.19",
+    "certifi>=2026.11.20",
     "python3_commons[audit,object-storage]"
 ]
 audit = [
-    "lxml>=6.1.3,<7",
+    "lxml>=6.2.1,<7",
     "zeep[async]>=4.3.3,<5",
     "python3_commons[object-storage]"
 ]
 authn = [
     "aiohttp[speedups]>=3.14.5,<4",
-    "certifi>=2026.10.19",
+    "certifi>=2026.11.20",
     "python3_commons[api-client]"
 ]
 authz = [
@@ -56,19 +56,19 @@ authz = [
     "python3_commons[api-client]"
 ]
 cache = [
-    "valkey[libvalkey]>=6.1.1,<7"
+    "valkey[libvalkey]>=6.2.0,<7"
 ]
 database = [
     "asyncpg>=0.32.0,<1",
-    "SQLAlchemy[asyncio]>=2.1.9,<3",
+    "SQLAlchemy[asyncio]>=2.1.10,<3",
 ]
 object-storage = [
-    "object-storage-client>=0.4.17,<0.5",
+    "object-storage-client>=0.5.1,<0.6.0",
 ]
 soap-client = [
     "aiohttp[speedups]>=3.14.5,<4",
-    "certifi>=2026.10.19",
-    "lxml>=6.1.3,<7",
+    "certifi>=2026.11.20",
+    "lxml>=6.2.1,<7",
     "requests>=2.34.2,<3",
     "zeep[async]>=4.3.3,<5",
 ]
