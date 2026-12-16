@@ -1,6 +1,6 @@
 """Type-checked only, never collected by pytest (see conftest.py): the typing contract of async_lru_cache.
 
-``ty check tests/typing`` must report 0 errors. ``assert_type`` makes ty enforce the inferred types.
+``ty check tests/type_checks`` must report 0 errors. ``assert_type`` makes ty enforce the inferred types.
 """
 
 from collections.abc import Awaitable, Callable
