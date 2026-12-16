@@ -24,7 +24,7 @@ classifiers = [
     "Typing :: Typed"
 ]
 keywords = ["asyncio", "commons", "utilities", "aiohttp", "pydantic", "sqlalchemy"]
-requires-python = ">=3.14.11,<3.16.0"
+requires-python = ">=3.15.3,<3.16.0"
 dependencies = [
     "msgpack>=1.2.4,<2",
     "msgspec>=0.23.0,<1",

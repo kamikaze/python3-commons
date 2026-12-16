@@ -2,7 +2,7 @@
 
 Re-usable code for Python 3 projects.
 
-Supported Python versions: `>=3.14.10,<3.16`.
+Supported Python versions: `>=3.14.11,<3.16`.
 
 ## Installation
 
@@ -32,7 +32,8 @@ uv add "python3-commons[all]"
 
 ### Async LRU Cache
 
-An LRU cache decorator for asynchronous functions that handles `await` and prevents the dogpile effect (mitigating multiple concurrent calls for the same key by waiting for the first one to finish).
+An LRU cache decorator for asynchronous functions that handles `await` and prevents the dogpile effect (mitigating
+multiple concurrent calls for the same key by waiting for the first one to finish).
 
 ```python
 from python3_commons.async_functools import async_lru_cache
@@ -49,11 +50,15 @@ result = await fetch_expensive_data(42)
 
 ### API Client
 
-An async `request()` context manager for `aiohttp` with standardized error mapping to Python exceptions and optional audit logging to Object Storage.
+An async `request()` context manager for `aiohttp` with standardized error mapping to Python exceptions and optional
+audit logging to Object Storage.
 
 #### Standardized Exception Mapping
 
-For `GET` requests, HTTP error status codes and network failures are mapped to built-in Python exceptions (until 1.0, the status mapping applies to `GET` only: responses to other methods are yielded as they are, whatever the status, so check `response.status` yourself; network failures are mapped for every method):
+For `GET` requests, HTTP error status codes and network failures are mapped to built-in Python exceptions (until 1.0,
+the status mapping applies to `GET` only: responses to other methods are yielded as they are, whatever the status, so
+check `response.status` yourself; network failures are mapped for every method):
+
 - `400 Bad Request` -> `ValueError`
 - `401 Unauthorized`, `403 Forbidden` -> `PermissionError`
 - `404 Not Found` -> `LookupError`
@@ -63,14 +68,18 @@ For `GET` requests, HTTP error status codes and network failures are mapped to b
 
 #### Enabling Audit Logging
 
-Audit logging captures the outgoing request (formatted as an executable `curl` command) and the incoming response body, writing them asynchronously to Object Storage.
+Audit logging captures the outgoing request (formatted as an executable `curl` command) and the incoming response body,
+writing them asynchronously to Object Storage.
 
-Audit data is written only under `ApiClientSettings.audit_path` (`API_CLIENT_AUDIT_PATH`), a full object storage path such as `s3://bucket/audit`. A value without a scheme is a local filesystem path (`~` is expanded, a relative path resolves against the working directory) and is normalised to a `file://` URL:
+Audit data is written only under `ApiClientSettings.audit_path` (`API_CLIENT_AUDIT_PATH`), a full object storage path
+such as `s3://bucket/audit`. A value without a scheme is a local filesystem path (`~` is expanded, a relative path
+resolves against the working directory) and is normalised to a `file://` URL:
 `<audit_path>/<YYYY/MM/DD>/<audit_name>/<uri>/<method>_<timestamp>_<request_id>_{request,response}.txt`
 
 `OBJECT_STORAGE_WORK_PATH` is not used for audit. Without `API_CLIENT_AUDIT_PATH`, audit is disabled.
 
 To enable audit logging:
+
 1. **Configure Object Storage & S3 credentials**:
    ```bash
    # API client audit path (full object storage path)
@@ -106,13 +115,25 @@ To enable audit logging:
    get_api_client_settings().audit_path = "s3://bucket/audit"
    ```
 
-   Audit data is stored raw: the records hold the request and response as sent, including `Authorization` headers, cookies, OIDC passwords, client secrets and tokens. To encrypt them at rest, set `OSC_KEYRING_FILE`, see [Encrypting object storage](#encrypting-object-storage).
+   Audit data is stored raw: the records hold the request and response as sent, including `Authorization` headers,
+   cookies, OIDC passwords, client secrets and tokens. To encrypt them at rest, set `OSC_KEYRING_FILE`,
+   see [Encrypting object storage](#encrypting-object-storage).
 
-   Audit keys are built without empty path segments: repeated or leading slashes are dropped, so `a//b` is stored as `a/b`.
+   Audit keys are built without empty path segments: repeated or leading slashes are dropped, so `a//b` is stored as
+   `a/b`.
 
-   Audit is best-effort and bounded: a storage failure or a hang never fails or stalls the request. Each write is limited to `API_CLIENT_AUDIT_TIMEOUT` seconds (default `5`; `request(audit_timeout=...)` overrides it per call), and a dropped record logs one WARNING, at most once per 60 seconds per process, with the number of suppressed ones. Response bodies are stored as received (raw bytes), capped at `API_CLIENT_AUDIT_MAX_BODY_BYTES` (default `1048576`) with a truncation marker. Key segments built from the URI path and `audit_name` are percent-quoted (only `-_.~` stay as they are), `.` and `..` become `_`, and each segment is cut at 200 characters; the query string and fragment are not part of the key.
+   Audit is best-effort and bounded: a storage failure or a hang never fails or stalls the request. Each write is
+   limited to `API_CLIENT_AUDIT_TIMEOUT` seconds (default `5`; `request(audit_timeout=...)` overrides it per call), and
+   a dropped record logs one WARNING, at most once per 60 seconds per process, with the number of suppressed ones.
+   Response bodies are stored as received (raw bytes), capped at `API_CLIENT_AUDIT_MAX_BODY_BYTES` (default `1048576`)
+   with a truncation marker. Key segments built from the URI path and `audit_name` are percent-quoted (only `-_.~` stay
+   as they are), `.` and `..` become `_`, and each segment is cut at 200 characters; the query string and fragment are
+   not part of the key.
 
-2. **Pass `audit_name` to `request()`**: Provide a non-empty string identifier (such as the target service or operation name) in the `audit_name` argument. If omitted (default `None`), audit logging is disabled for that call. If storage is not configured, audit logging is safely bypassed. Every request with `audit_name` writes a request record (a `curl` command), including plain `GET`s, and a response record unless the body is empty.
+2. **Pass `audit_name` to `request()`**: Provide a non-empty string identifier (such as the target service or operation
+   name) in the `audit_name` argument. If omitted (default `None`), audit logging is disabled for that call. If storage
+   is not configured, audit logging is safely bypassed. Every request with `audit_name` writes a request record (a
+   `curl` command), including plain `GET`s, and a response record unless the body is empty.
 
 #### Usage
 
@@ -187,7 +208,8 @@ Importing `python3_commons.audit` or `python3_commons.api_client` does not load 
 
 ### Database Management
 
-SQLAlchemy async engine and session management with pool tuning, health checks, dynamic query builders, and declarative base models.
+SQLAlchemy async engine and session management with pool tuning, health checks, dynamic query builders, and declarative
+base models.
 
 ```python
 from python3_commons.db import AsyncSessionManager, is_healthy
@@ -226,7 +248,13 @@ where_clause, order_clauses = get_query(
 
 ### Object Storage
 
-Thin wrapper for `object-storage-client` supporting S3, GCS, Azure, and local file storage. Credentials and storage options come from the process environment, read by `object-storage-client` (see [Enabling Audit Logging](#enabling-audit-logging) for the S3 variables and its [configuration docs](https://github.com/bixority/object-storage-client/blob/main/docs/CONFIGURATION.md)). Storage functions accept a required `work_path` parameter to define the base storage location. `object_storage_settings` (`OBJECT_STORAGE_WORK_PATH`) is the setting for that location: your code reads it and passes it as `work_path`; the module functions do not read it themselves.
+Thin wrapper for `object-storage-client` supporting S3, GCS, Azure, and local file storage. Credentials and storage
+options come from the process environment, read by `object-storage-client`
+(see [Enabling Audit Logging](#enabling-audit-logging) for the S3 variables and
+its [configuration docs](https://github.com/bixority/object-storage-client/blob/main/docs/CONFIGURATION.md)). Storage
+functions accept a required `work_path` parameter to define the base storage location. `object_storage_settings`
+(`OBJECT_STORAGE_WORK_PATH`) is the setting for that location: your code reads it and passes it as `work_path`; the
+module functions do not read it themselves.
 
 ```python
 from python3_commons import object_storage
@@ -258,7 +286,8 @@ prefix needs `remove_all=True`. Errors are raised with an `object storage url: .
 ```python
 from python3_commons.object_storage import ObjectStorage
 
-storage = ObjectStorage("s3://my-bucket/uploads")  # or ObjectStorage(root, client=...), ObjectStorage(root, profile="dev")
+storage = ObjectStorage(
+    "s3://my-bucket/uploads")  # or ObjectStorage(root, client=...), ObjectStorage(root, profile="dev")
 await storage.put_object("file.txt", b"Hello World")
 content = await storage.get_object("file.txt")
 ```
@@ -272,7 +301,8 @@ Set `OSC_KEYRING_FILE` to the path of a keyring file and everything python3-comm
 encrypted at rest, audit records included (one keyring for all of it). Nothing else needs configuring, and without the
 variable nothing changes.
 
-`OSC_KEYRING_FILE` is the variable of the `osc` CLI of [object-storage-client](https://pypi.org/project/object-storage-client/).
+`OSC_KEYRING_FILE` is the variable of the `osc` CLI
+of [object-storage-client](https://pypi.org/project/object-storage-client/).
 The Python binding does not read it, so `object_storage.get_client()` does: it reads the variable when the client is
 first used (never at import) and returns an `EncryptedObjectStorageClient`. One variable therefore turns the keyring on
 for both `osc` and the application, so setting it for `osc` in an application's environment also switches on
@@ -356,7 +386,8 @@ python -c "from python3_commons.audit import normalize_audit_root as n; print(n(
 
 Client for OpenID Connect authentication, supporting configuration fetching, JWKS, and token acquisition.
 
-Create one client per event loop in your application lifespan, use it directly, and close it with `aclose()` on shutdown. The client owns one `aiohttp` session for its whole lifetime, so connections are reused.
+Create one client per event loop in your application lifespan, use it directly, and close it with `aclose()` on
+shutdown. The client owns one `aiohttp` session for its whole lifetime, so connections are reused.
 
 ```python
 from python3_commons.auth import OIDCClient
@@ -376,18 +407,24 @@ print(token_response.access_token)
 await client.aclose()
 ```
 
-`async with client:` around each call still works and is safe to share between concurrent tasks: the session is reference-counted, so it closes only when the last task has left and no call is in flight, and a task that leaves never cuts off another task's request. Each time concurrency drops to zero the session is closed and the next use builds a new one, so the per-call pattern pays for a new session on every sequential request; the lifespan pattern avoids that.
+`async with client:` around each call still works and is safe to share between concurrent tasks: the session is
+reference-counted, so it closes only when the last task has left and no call is in flight, and a task that leaves never
+cuts off another task's request. Each time concurrency drops to zero the session is closed and the next use builds a new
+one, so the per-call pattern pays for a new session on every sequential request; the lifespan pattern avoids that.
 
 ```python
 async with client:
     jwks = await client.get_jwks()
 ```
 
-Pass `session=` to use your own `aiohttp.ClientSession`; the client then never closes it. A client that is idle can move to another event loop (for example a module-level instance across test loops) and rebuilds its loop-bound state; using it from a second loop while it is busy raises `RuntimeError('OIDCClient is in use on another event loop')`.
+Pass `session=` to use your own `aiohttp.ClientSession`; the client then never closes it. A client that is idle can move
+to another event loop (for example a module-level instance across test loops) and rebuilds its loop-bound state; using
+it from a second loop while it is busy raises `RuntimeError('OIDCClient is in use on another event loop')`.
 
 ### Valkey Cache
 
-Async caching using Valkey (Redis-compatible) with automatic Msgpack serialization for complex types. Configure the connection with `VALKEY_DSN` (or `VALKEY_SENTINEL_DSN` for Sentinel).
+Async caching using Valkey (Redis-compatible) with automatic Msgpack serialization for complex types. Configure the
+connection with `VALKEY_DSN` (or `VALKEY_SENTINEL_DSN` for Sentinel).
 
 ```python
 from python3_commons import cache
@@ -439,14 +476,18 @@ await close_default_cache()
 
 #### Failure Handling
 
-The cache never takes your application down. If Valkey is unreachable or times out, every function logs the error and carries on:
+The cache never takes your application down. If Valkey is unreachable or times out, every function logs the error and
+carries on:
 
-- Reads return their fallback: `get()` and `get_dict_item()` return `default`, `get_sequence()` returns an empty sequence, `has_set_item()` and `exists()` return `False`, and the rest return `None`.
-- Writes and deletes do nothing. `store_bytes(..., if_not_set=True)` returns `None`, so treat a falsy result as "not set".
+- Reads return their fallback: `get()` and `get_dict_item()` return `default`, `get_sequence()` returns an empty
+  sequence, `has_set_item()` and `exists()` return `False`, and the rest return `None`.
+- Writes and deletes do nothing. `store_bytes(..., if_not_set=True)` returns `None`, so treat a falsy result as "not
+  set".
 
 ### Structured Logging
 
-A `JSONFormatter` for structured JSON logging and a `filter_maker` utility for level-based log filtering, compatible with standard Python `logging`.
+A `JSONFormatter` for structured JSON logging and a `filter_maker` utility for level-based log filtering, compatible
+with standard Python `logging`.
 
 ```python
 import logging
@@ -465,7 +506,8 @@ logger.info("User logged in", extra={"user_id": "abc-123", "ip": "1.2.3.4"})
 
 ### Serialization
 
-Enhanced JSON and Msgpack serialization for types not handled by default (Decimal, datetime, date, dataclasses, Pydantic models).
+Enhanced JSON and Msgpack serialization for types not handled by default (Decimal, datetime, date, dataclasses, Pydantic
+models).
 
 ```python
 from python3_commons.serializers.msgspec import serialize_msgpack, deserialize_msgpack
@@ -520,13 +562,22 @@ key_allowed = await has_api_key_permission(session, api_key_uuid, "reports.view"
 
 Typed application settings powered by Pydantic Settings:
 
-Each settings class has a cached getter (`get_db_settings()` and so on), so importing python3-commons reads no environment variables; call the getters you need in your application lifespan to fail fast on bad settings. The old module attributes (`settings`, `db_settings`, `valkey_settings`, `s3_settings`, `api_client_settings`, `object_storage_settings`) still work with a `DeprecationWarning` and are removed in 1.0. `get_oidc_settings()` returns a shared `OIDCSettings`.
+Each settings class has a cached getter (`get_db_settings()` and so on), so importing python3-commons reads no
+environment variables; call the getters you need in your application lifespan to fail fast on bad settings. The old
+module attributes (`settings`, `db_settings`, `valkey_settings`, `s3_settings`, `api_client_settings`,
+`object_storage_settings`) still work with a `DeprecationWarning` and are removed in 1.0. `get_oidc_settings()` returns
+a shared `OIDCSettings`.
 
 - `CommonSettings` / `get_common_settings()`: General logging level and format.
-- `DBSettings` / `get_db_settings()`: PostgreSQL database settings (`DB_` environment prefix, with `DB_PASS` alias for password).
-- `S3Settings` / `get_s3_settings()`: legacy S3 settings (`S3_` environment prefix). Nothing in python3-commons reads them to configure object storage: `object-storage-client` reads `S3_*`/`AWS_*` from the environment itself.
-- `ObjectStorageSettings` / `get_object_storage_settings()`: Object storage work path (`OBJECT_STORAGE_` environment prefix: `WORK_PATH`, normalised to a URL like `s3://bucket/data`; a value without a scheme becomes a `file://` URL, a blank one `None`) for your code to read and pass as `work_path`; the module functions do not read it.
-- `ApiClientSettings` / `get_api_client_settings()`: API client configuration (`API_CLIENT_` environment prefix: `AUDIT_PATH` full object storage path like `s3://bucket/audit`).
+- `DBSettings` / `get_db_settings()`: PostgreSQL database settings (`DB_` environment prefix, with `DB_PASS` alias for
+  password).
+- `S3Settings` / `get_s3_settings()`: legacy S3 settings (`S3_` environment prefix). Nothing in python3-commons reads
+  them to configure object storage: `object-storage-client` reads `S3_*`/`AWS_*` from the environment itself.
+- `ObjectStorageSettings` / `get_object_storage_settings()`: Object storage work path (`OBJECT_STORAGE_` environment
+  prefix: `WORK_PATH`, normalised to a URL like `s3://bucket/data`; a value without a scheme becomes a `file://` URL, a
+  blank one `None`) for your code to read and pass as `work_path`; the module functions do not read it.
+- `ApiClientSettings` / `get_api_client_settings()`: API client configuration (`API_CLIENT_` environment prefix:
+  `AUDIT_PATH` full object storage path like `s3://bucket/audit`).
 - `OIDCSettings`: OpenID Connect configuration (`OIDC_` environment prefix), including the checks of tokens by
   verifiers built on it: `AUDIENCE`, `ISSUER` (expected `iss`, not checked when empty), `LEEWAY` (clock skew for
   `exp` and `nbf`, seconds, default 0), `JWKS_REFRESH_INTERVAL` (min seconds between JWKS refreshes on a token of
