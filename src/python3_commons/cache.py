@@ -1,7 +1,8 @@
 import logging
 import socket
+from collections.abc import Mapping, Sequence
 from platform import platform
-from typing import Any, Mapping, Sequence
+from typing import Any
 
 import valkey
 from pydantic import RedisDsn
@@ -36,8 +37,7 @@ class AsyncValkeyClient(metaclass=SingletonMeta):
     def _get_keepalive_options():
         if platform == 'linux' or platform == 'darwin':
             return {socket.TCP_KEEPIDLE: 10, socket.TCP_KEEPINTVL: 5, socket.TCP_KEEPCNT: 5}
-        else:
-            return {}
+        return {}
 
     def _initialize_sentinel(self, dsn: RedisDsn):
         sentinel = Sentinel(

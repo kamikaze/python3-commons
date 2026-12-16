@@ -4,7 +4,7 @@ import logging
 import struct
 from datetime import date, datetime
 from decimal import Decimal
-from typing import Any, Type, TypeVar
+from typing import Any, TypeVar
 
 from msgspec import msgpack
 from msgspec.msgpack import Ext, encode
@@ -19,11 +19,11 @@ T = TypeVar('T')
 def enc_hook(obj: Any) -> Any:
     if isinstance(obj, Decimal):
         return Ext(1, struct.pack('b', str(obj).encode()))
-    elif isinstance(obj, datetime):
+    if isinstance(obj, datetime):
         return Ext(2, struct.pack('b', obj.isoformat().encode()))
-    elif isinstance(obj, date):
+    if isinstance(obj, date):
         return Ext(3, struct.pack('b', obj.isoformat().encode()))
-    elif dataclasses.is_dataclass(obj):
+    if dataclasses.is_dataclass(obj):
         return Ext(4, struct.pack('b', json.dumps(dataclasses.asdict(obj), cls=CustomJSONEncoder).encode()))
 
     raise NotImplementedError(f'Objects of type {type(obj)} are not supported')
@@ -32,11 +32,11 @@ def enc_hook(obj: Any) -> Any:
 def ext_hook(code: int, data: memoryview) -> Any:
     if code == 1:
         return Decimal(data.tobytes().decode())
-    elif code == 2:
+    if code == 2:
         return datetime.fromisoformat(data.tobytes().decode())
-    elif code == 3:
+    if code == 3:
         return date.fromisoformat(data.tobytes().decode())
-    elif code == 4:
+    if code == 4:
         return json.loads(data.tobytes())
 
     raise NotImplementedError(f'Extension type code {code} is not supported')
@@ -56,7 +56,7 @@ def serialize_msgpack_native(data: Any) -> bytes:
     return result
 
 
-def deserialize_msgpack_native(data: bytes, data_type: Type[T] | None = None) -> T | Any:
+def deserialize_msgpack_native(data: bytes, data_type: type[T] | None = None) -> T | Any:
     if data_type:
         if issubclass(data_type, BaseModel):
             decoded = MSGPACK_DECODER_NATIVE.decode(data)
@@ -78,7 +78,7 @@ def serialize_msgpack(data: Any) -> bytes:
     return result
 
 
-def deserialize_msgpack(data: bytes, data_type: Type[T] | None = None) -> T | Any:
+def deserialize_msgpack(data: bytes, data_type: type[T] | None = None) -> T | Any:
     if data_type:
         if issubclass(data_type, BaseModel):
             decoded = MSGPACK_DECODER.decode(data)

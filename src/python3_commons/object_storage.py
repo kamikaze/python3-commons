@@ -1,8 +1,8 @@
 import io
 import logging
+from collections.abc import Generator, Iterable
 from contextlib import contextmanager
 from datetime import datetime
-from typing import Generator, Iterable
 
 from minio import Minio
 from minio.datatypes import Object
@@ -33,8 +33,7 @@ class ObjectStorage(metaclass=SingletonMeta):
 
 
 def get_absolute_path(path: str) -> str:
-    if path.startswith('/'):
-        path = path[1:]
+    path = path.removeprefix('/')
 
     if bucket_root := s3_settings.s3_bucket_root:
         path = f'{bucket_root[:1] if bucket_root.startswith("/") else bucket_root}/{path}'
@@ -51,8 +50,7 @@ def put_object(bucket_name: str, path: str, data: io.BytesIO, length: int, part_
         logger.debug(f'Stored object into object storage: {bucket_name}:{path}')
 
         return result.location
-    else:
-        logger.warning('No S3 client available, skipping object put')
+    logger.warning('No S3 client available, skipping object put')
 
 
 @contextmanager
@@ -84,7 +82,7 @@ def get_object(bucket_name: str, path: str) -> bytes:
     return body
 
 
-def list_objects(bucket_name: str, prefix: str, recursive: bool = True) -> Generator[Object, None, None]:
+def list_objects(bucket_name: str, prefix: str, recursive: bool = True) -> Generator[Object]:
     s3_client = ObjectStorage(s3_settings).get_client()
 
     yield from s3_client.list_objects(bucket_name=bucket_name, prefix=prefix, recursive=recursive)
@@ -92,7 +90,7 @@ def list_objects(bucket_name: str, prefix: str, recursive: bool = True) -> Gener
 
 def get_objects(
     bucket_name: str, path: str, recursive: bool = True
-) -> Generator[tuple[str, datetime, bytes], None, None]:
+) -> Generator[tuple[str, datetime, bytes]]:
     for obj in list_objects(bucket_name, path, recursive):
         object_name = obj.object_name
 

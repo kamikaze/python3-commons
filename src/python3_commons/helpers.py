@@ -1,10 +1,11 @@
 import logging
 import shlex
 import threading
+from collections.abc import Mapping, Sequence
 from datetime import date, datetime, timedelta
 from decimal import ROUND_HALF_UP, Decimal
 from json import dumps
-from typing import Literal, Mapping, Sequence
+from typing import Literal
 from urllib.parse import urlencode
 
 from python3_commons.serializers.json import CustomJSONEncoder
@@ -28,7 +29,7 @@ class SingletonMeta(type):
                 try:
                     return cls._instances[cls]
                 except KeyError:
-                    instance = super(SingletonMeta, cls).__call__(*args, **kwargs)
+                    instance = super().__call__(*args, **kwargs)
                     cls._instances[cls] = instance
 
                     return instance

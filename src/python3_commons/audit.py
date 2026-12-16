@@ -4,8 +4,8 @@ import logging
 import tarfile
 from bz2 import BZ2Compressor
 from collections import deque
+from collections.abc import Generator, Iterable
 from datetime import UTC, datetime, timedelta
-from typing import Generator, Iterable
 from uuid import uuid4
 
 from lxml import etree
@@ -21,7 +21,7 @@ logger = logging.getLogger(__name__)
 
 
 class GeneratedStream(io.BytesIO):
-    def __init__(self, generator: Generator[bytes, None, None], *args, **kwargs):
+    def __init__(self, generator: Generator[bytes], *args, **kwargs):
         super().__init__(*args, **kwargs)
         self.generator = generator
 
@@ -69,7 +69,7 @@ class GeneratedStream(io.BytesIO):
 
 def generate_archive(
     objects: Iterable[tuple[str, datetime, bytes]], chunk_size: int = 4096
-) -> Generator[bytes, None, None]:
+) -> Generator[bytes]:
     buffer = deque()
 
     with tarfile.open(fileobj=buffer, mode='w') as archive:
@@ -109,7 +109,7 @@ def generate_archive(
     buffer.truncate(0)
 
 
-def generate_bzip2(chunks: Generator[bytes, None, None]) -> Generator[bytes, None, None]:
+def generate_bzip2(chunks: Generator[bytes]) -> Generator[bytes]:
     compressor = BZ2Compressor()
 
     for chunk in chunks:

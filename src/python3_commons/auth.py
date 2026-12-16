@@ -1,6 +1,7 @@
 import logging
+from collections.abc import Callable, Coroutine, Sequence
 from http import HTTPStatus
-from typing import Annotated, Any, Callable, Coroutine, Sequence, Type, TypeVar
+from typing import Annotated, Any, TypeVar
 
 import aiohttp
 from fastapi import Depends, HTTPException
@@ -33,29 +34,27 @@ async def fetch_openid_config() -> dict:
     """
     Fetch the OpenID configuration (including JWKS URI) from OIDC authority.
     """
-    async with aiohttp.ClientSession() as session:
-        async with session.get(OIDC_CONFIG_URL) as response:
-            if response.status != HTTPStatus.OK:
-                raise HTTPException(
-                    status_code=HTTPStatus.INTERNAL_SERVER_ERROR, detail='Failed to fetch OpenID configuration'
-                )
+    async with aiohttp.ClientSession() as session, session.get(OIDC_CONFIG_URL) as response:
+        if response.status != HTTPStatus.OK:
+            raise HTTPException(
+                status_code=HTTPStatus.INTERNAL_SERVER_ERROR, detail='Failed to fetch OpenID configuration'
+            )
 
-            return await response.json()
+        return await response.json()
 
 
 async def fetch_jwks(jwks_uri: str) -> dict:
     """
     Fetch the JSON Web Key Set (JWKS) for validating the token's signature.
     """
-    async with aiohttp.ClientSession() as session:
-        async with session.get(jwks_uri) as response:
-            if response.status != HTTPStatus.OK:
-                raise HTTPException(status_code=HTTPStatus.INTERNAL_SERVER_ERROR, detail='Failed to fetch JWKS')
+    async with aiohttp.ClientSession() as session, session.get(jwks_uri) as response:
+        if response.status != HTTPStatus.OK:
+            raise HTTPException(status_code=HTTPStatus.INTERNAL_SERVER_ERROR, detail='Failed to fetch JWKS')
 
-            return await response.json()
+        return await response.json()
 
 
-def get_token_verifier(token_cls: Type[T]) -> Callable[[HTTPAuthorizationCredentials], Coroutine[Any, Any, T | None]]:
+def get_token_verifier(token_cls: type[T]) -> Callable[[HTTPAuthorizationCredentials], Coroutine[Any, Any, T | None]]:
     async def get_verified_token(
         authorization: Annotated[HTTPAuthorizationCredentials, Depends(bearer_security)],
     ) -> T | None:
@@ -85,6 +84,6 @@ def get_token_verifier(token_cls: Type[T]) -> Callable[[HTTPAuthorizationCredent
         except jwt.ExpiredSignatureError:
             raise HTTPException(status_code=HTTPStatus.UNAUTHORIZED, detail='Token has expired')
         except JWTError as e:
-            raise HTTPException(status_code=HTTPStatus.UNAUTHORIZED, detail=f'Token is invalid: {str(e)}')
+            raise HTTPException(status_code=HTTPStatus.UNAUTHORIZED, detail=f'Token is invalid: {e!s}')
 
     return get_verified_token

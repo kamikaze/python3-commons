@@ -15,11 +15,11 @@ logger = logging.getLogger(__name__)
 def msgpack_encoder(obj):
     if isinstance(obj, Decimal):
         return ExtType(1, str(obj).encode())
-    elif isinstance(obj, datetime):
+    if isinstance(obj, datetime):
         return ExtType(2, obj.isoformat().encode())
-    elif isinstance(obj, date):
+    if isinstance(obj, date):
         return ExtType(3, obj.isoformat().encode())
-    elif dataclasses.is_dataclass(obj):
+    if dataclasses.is_dataclass(obj):
         return ExtType(4, json.dumps(dataclasses.asdict(obj), cls=CustomJSONEncoder).encode())
 
     return f'no encoder for {obj}'
@@ -28,11 +28,11 @@ def msgpack_encoder(obj):
 def msgpack_decoder(code, data):
     if code == 1:
         return Decimal(data.decode())
-    elif code == 2:
+    if code == 2:
         return datetime.fromisoformat(data.decode())
-    elif code == 3:
+    if code == 3:
         return date.fromisoformat(data.decode())
-    elif code == 4:
+    if code == 4:
         return json.loads(data)
 
     return f'no decoder for type {code}'
